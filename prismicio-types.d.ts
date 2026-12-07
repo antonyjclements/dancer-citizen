@@ -395,6 +395,17 @@ interface ContentPageDocumentData {
   hero_image_credit: prismic.RichTextField;
 
   /**
+   * Submission form title field in *Content Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Title of the form on the Submissions page
+   * - **API ID Path**: content_page.submission_form_title
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  submission_form_title: prismic.KeyTextField;
+
+  /**
    * Body field in *Content Page*
    *
    * - **Field Type**: Slice Zone

@@ -58,6 +58,7 @@ export type BookReviewCard = {
 export type ContentPageData = {
   page: PrismicDocument;
   summary: JournalSummary;
+  submissionFormTitle: string | null;
 };
 
 export type SubmissionResult = {

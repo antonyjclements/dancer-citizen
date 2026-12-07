@@ -46,6 +46,36 @@ beforeEach(() => {
   mockClient();
 });
 
+// @spec:SUB-007
+describe("submission form title", () => {
+  it.each([
+    ["  Issue 23 Submission Form  ", "Issue 23 Submission Form"],
+    ["   ", "Issue 22 Submission Form"],
+    [null, "Issue 22 Submission Form"],
+    [undefined, "Issue 22 Submission Form"],
+  ])("resolves the published title %j", async (title, expected) => {
+    mockClient({
+      getByUID: vi.fn().mockResolvedValue(doc({
+        uid: "submissions",
+        data: title === undefined ? {} : { submission_form_title: title },
+      })),
+    });
+
+    expect((await getPage("submissions")).submissionFormTitle).toBe(expected);
+  });
+
+  it("ignores the field on other content pages", async () => {
+    mockClient({
+      getByUID: vi.fn().mockResolvedValue(doc({
+        uid: "about",
+        data: { submission_form_title: "Issue 22 Submission Form" },
+      })),
+    });
+
+    expect((await getPage("about")).submissionFormTitle).toBeNull();
+  });
+});
+
 // @spec:ISSUE-002
 describe("issue listing dates", () => {
   const older = doc({ id: "20", uid: "issue-20", type: "issue_page", data: { issue_number: 20 } });

@@ -57,7 +57,7 @@ async function recaptchaToken() {
   });
 }
 
-export function SubmissionForm() {
+export function SubmissionForm({ title }: { title: string }) {
   const [state, setState] = useState<SubmissionState>({ status: "idle" });
   const [clientSubmissionId, setClientSubmissionId] = useState(createClientSubmissionId);
   const navigate = useNavigate();
@@ -86,7 +86,7 @@ export function SubmissionForm() {
 
   return (
     <section className="submission-form-section" aria-labelledby="submission-form-heading">
-      <h2 id="submission-form-heading">Issue 21 Submission Form</h2>
+      <h2 id="submission-form-heading">{title}</h2>
       {import.meta.env.MODE === "staging" && <p>Submissions are disabled on this staging site.</p>}
       <form className="submission-form" onSubmit={onSubmit}>
         <input name="clientSubmissionId" type="hidden" value={clientSubmissionId} />

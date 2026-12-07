@@ -57,6 +57,10 @@ The field definitions live in `slices/*/model.json`. Sync the updated shared sli
 
 Deploy the site and sync `slices/Abstract/model.json` and `customtypes/article_page/index.json` to Prismic. In the **Article Page** body, add an **Abstract** slice and enter the summary. The site italicizes the entire block automatically and preserves links and other rich text formatting.
 
+## Editing the submission form title
+
+Sync `customtypes/content_page/index.json` to Prismic to expose **Submission form title**. On the Submissions Content Page, enter **Issue 22 Submission Form** and publish. The site uses that same title when the field is blank.
+
 ## Publishing Book Reviews
 
 Deploy the site and sync the Book Reviews slice and updated Content Page model to Prismic using `slices/BookReviews/model.json` and `customtypes/content_page/index.json`.
