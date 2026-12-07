@@ -27,7 +27,7 @@ export function ContentPage() {
   // }
   if (state.status === "error") return <NotFoundPage />;
 
-  const { page, summary } = state.data;
+  const { page, summary, submissionFormTitle } = state.data;
   const isReviewListing = page.data.body?.some((slice: any) =>
     slice.slice_type === "BookReviews" && slice.primary?.hide !== true && slice.items?.length,
   );
@@ -41,7 +41,7 @@ export function ContentPage() {
       </section>
       <section className={isReviewListing ? "body book-reviews-body" : "body"}>
         <Slices slices={page.data.body} />
-        {uid === "submissions" ? <SubmissionForm /> : null}
+        {submissionFormTitle ? <SubmissionForm title={submissionFormTitle} /> : null}
       </section>
     </main>
   );

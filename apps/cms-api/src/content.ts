@@ -372,6 +372,10 @@ export async function getPage(uid: string, context: PreviewContext = {}) {
   return {
     page: { ...normalizedPage, data: { ...normalizedPage.data, body } },
     summary: getSummary(normalizedPage),
+    // @spec SUB-007
+    submissionFormTitle: uid === "submissions"
+      ? cleanText(normalizedPage.data.submission_form_title) || "Issue 22 Submission Form"
+      : null,
   };
 }
 

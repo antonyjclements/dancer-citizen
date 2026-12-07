@@ -60,6 +60,13 @@
           "single": "paragraph"
         }
       },
+      "submission_form_title": {
+        "type": "Text",
+        "config": {
+          "label": "Submission form title",
+          "placeholder": "Title of the form on the Submissions page"
+        }
+      },
       "body": {
         "type": "Slices",
         "fieldset": "Body",

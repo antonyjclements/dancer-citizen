@@ -68,6 +68,11 @@ The Dancer-Citizen should accept submissions directly on the website, notify the
 
 - `/submissions` keeps the submission form embedded on the Dancer-Citizen website.
 
+### SUB-007 — Submission form title
+
+- Editors can set the form heading through **Submission form title** on the Submissions Content Page in Prismic.
+- A missing or blank field displays “Issue 22 Submission Form”.
+
 ### SUB-001 — Submission notifications
 
 - Each accepted submission publishes submission details to the configured SNS topic, with email subscriptions for the configured editorial recipients (two by default).
